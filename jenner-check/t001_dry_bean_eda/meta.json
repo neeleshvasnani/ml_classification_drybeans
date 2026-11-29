@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_dry_bean_eda",
+  "source_file": "sas eda.sas",
+  "source_blob_sha": "60017c3ef52e600d819dc8fea98f6b3e7666b07f",
+  "source_commit": "4cefaa60c098f9188faeebdc860e8ac3a6956c25",
+  "notes": "Draftsman plots (PROC SGSCATTER) and PROC MEANS over the 16 shape features; PROC IMPORT of Dry_Bean.csv replaced by a 30-row inline sample of that file; the PROC UNIVARIATE step is not included."
+}

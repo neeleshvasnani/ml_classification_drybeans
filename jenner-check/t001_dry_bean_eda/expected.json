@@ -1,0 +1,9 @@
+{
+  "_captured_at": "2026-11-29T11:32:45Z",
+  "_captured_run_id": "r_5ff5fec73f3f4558a196ba4c3e0ee384",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": ["NOTE: The data set WORK.DRYBEAN has 30 observations and 21 variables.", "NOTE: PROC SGSCATTER data=WORK.DRYBEAN", "NOTE: PROC MEANS statement used."],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

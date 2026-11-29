@@ -1,0 +1,55 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Importing datasets: the author's PROC IMPORT of Dry_Bean.csv, with a 30-row sample of that file inlined so the bundle is self-contained */
+5          data drybean;
+6          infile datalines dsd truncover;
+7          input Area Perimeter MajorAxisLength MinorAxisLength AspectRation Eccentricity ConvexArea EquivDiameter Extent Solidity roundness Compactness ShapeFactor1 ShapeFactor2 ShapeFactor3 ShapeFactor4 PerimeterAreaRatio Factor1 Factor2 Factor3 Class :$12.;
+8          datalines;
+39         ;
+40         run;
+NOTE: DATA WORK.DRYBEAN
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set WORK.DRYBEAN has 30 observations and 21 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41
+42         /*Draftsman plot - post outliers removed*/
+43         ods graphics / reset width=12in height=10in;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=12in, height=10in, format=SVG).
+44         title 'Draftsman Plot of Key Continuous Variables ';
+45         proc sgscatter data=drybean;
+46         matrix Area	Perimeter	MajorAxisLength	MinorAxisLength	AspectRation	Eccentricity	ConvexArea	EquivDiameter	Extent	Solidity	roundness	Compactness	ShapeFactor1	ShapeFactor2	ShapeFactor3	ShapeFactor4
+47          / diagonal=(histogram normal);
+48         run;
+UserWarning: Tight layout not applied. tight_layout cannot make Axes width small enough to accommodate all Axes decorations
+NOTE: PROC SGSCATTER data=WORK.DRYBEAN
+
+NOTE: PROC SGSCATTER output written to: ./ods_output/sgscatter.svg
+49         title;
+50
+51         proc means data=drybean chartype sum mean min max n nmiss vardef=df;
+52         var Area	Perimeter	MajorAxisLength	MinorAxisLength	AspectRation	Eccentricity	ConvexArea	EquivDiameter	Extent	Solidity	roundness	Compactness	ShapeFactor1	ShapeFactor2	ShapeFactor3	ShapeFactor4
+53         ;
+54         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+55
+56         ods graphics / reset width=12in height=10in;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=12in, height=10in, format=SVG).
+57         proc sgscatter data=drybean;
+58         matrix Extent	Solidity	roundness	Compactness	ShapeFactor1	ShapeFactor2	ShapeFactor3	ShapeFactor4
+59          / diagonal=(histogram normal);
+60         run;
+NOTE: PROC SGSCATTER data=WORK.DRYBEAN
+
+NOTE: PROC SGSCATTER output written to: ./ods_output/sgscatter.svg
+61         title;
